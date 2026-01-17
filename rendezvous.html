@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediPlan - Prendre Rendez-vous</title>
+
+    <link
+      rel="shortcut icon"
+      href="https://www.shutterstock.com/image-vector/doctor-appointment-icon-vector-stethoscope-260nw-768623377.jpg"
+      type="image/x-icon"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: url("https://source.unsplash.com/1600x900/?hospital,clinic")
+          no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: -1;
+      }
+
+      .navbar-brand {
+        font-weight: bold;
+        font-size: 1.6rem;
+      }
+
+      .page-header {
+        height: 25vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        margin-bottom: 30px;
+      }
+
+      section {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 50px 20px;
+        border-radius: 10px;
+        margin: 20px auto;
+      }
+
+      .doctor-card {
+        border: none;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .doctor-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+      .doctor-card img {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .btn-rdv {
+        background: #2193b0;
+        color: white;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .btn-rdv:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        color: white;
+      }
+
+      /* Carte de confirmation */
+      .confirmation-card {
+        display: none; /* cachée par défaut */
+        margin-bottom: 20px;
+        border-left: 5px solid #28a745;
+        padding: 20px;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      footer {
+        background-color: #343a40;
+        color: white;
+        padding: 2rem 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">MediPlan</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Prendre Rendez-vous</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Choisissez votre Médecin</h1>
+      <p>
+        Consultez la liste des médecins disponibles et prenez rendez-vous
+        rapidement
+      </p>
+    </div>
+
+    <!-- Liste des médecins -->
+    <section class="container">
+      <div class="row g-4">
+        <!-- Médecin 1 -->
+        <div class="col-md-4">
+          <div class="card doctor-card">
+            <img
+              src="https://www.pagesjaunes.fr/media/newdam/fc/c1/61/00/00/3f/50/f2/76/d8/5e0dfcc16100003f50f276d8/5e0dfcc16100003f50f276d9.jpg"
+              alt="Dr. Martin"
+              class="card-img-top"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Dr. Martin Dupont</h5>
+              <p class="card-text"><strong>Spécialité:</strong> Cardiologie</p>
+              <p class="card-text">
+                <strong>Disponibilité:</strong> Lun - Ven, 9h - 17h
+              </p>
+              <p class="card-text">
+                <strong>Email:</strong> martin.dupont@mediplan.com
+              </p>
+              <a href="#form-rdv" class="btn btn-rdv w-100"
+                >Prendre Rendez-vous</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Médecin 2 -->
+        <div class="col-md-4">
+          <div class="card doctor-card">
+            <img
+              src="https://hopitaldemontrealpourenfants.ca/wp-content/uploads/2014/03/copy_of_dsc_0245b_250.jpg"
+              alt="Dr. Leblanc"
+              class="card-img-top"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Dr. Claire Leblanc</h5>
+              <p class="card-text"><strong>Spécialité:</strong> Dermatologie</p>
+              <p class="card-text">
+                <strong>Disponibilité:</strong> Lun - Jeu, 10h - 16h
+              </p>
+              <p class="card-text">
+                <strong>Email:</strong> claire.leblanc@mediplan.com
+              </p>
+              <a href="#form-rdv" class="btn btn-rdv w-100"
+                >Prendre Rendez-vous</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Médecin 3 -->
+        <div class="col-md-4">
+          <div class="card doctor-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjSo22RBJgyyEm6Jq2jHQJmJ6Y42CLXpbEIg&s"
+              alt="Dr. Moreau"
+              class="card-img-top"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Dr. Julien Moreau</h5>
+              <p class="card-text"><strong>Spécialité:</strong> Pédiatrie</p>
+              <p class="card-text">
+                <strong>Disponibilité:</strong> Mar - Ven, 9h - 15h
+              </p>
+              <p class="card-text">
+                <strong>Email:</strong> julien.moreau@mediplan.com
+              </p>
+              <a href="#form-rdv" class="btn btn-rdv w-100"
+                >Prendre Rendez-vous</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire de rendez-vous -->
+    <section id="form-rdv" class="container mt-5">
+      <div class="confirmation-card" id="confirmation-card"></div>
+      <h2 class="text-center mb-5">Formulaire de Prise de Rendez-vous</h2>
+      <form id="appointment-form">
+        <div class="mb-3">
+          <label for="patient-name" class="form-label">Nom du patient</label>
+          <input
+            type="text"
+            class="form-control"
+            id="patient-name"
+            placeholder="Votre nom"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="patient-email" class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="patient-email"
+            placeholder="Votre email"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="doctor-select" class="form-label"
+            >Choisir le médecin</label
+          >
+          <select class="form-select" id="doctor-select">
+            <option value="Dr. Martin Dupont">
+              Dr. Martin Dupont - Cardiologie
+            </option>
+            <option value="Dr. Claire Leblanc">
+              Dr. Claire Leblanc - Dermatologie
+            </option>
+            <option value="Dr. Julien Moreau">
+              Dr. Julien Moreau - Pédiatrie
+            </option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="appointment-date" class="form-label"
+            >Date du rendez-vous</label
+          >
+          <input type="date" class="form-control" id="appointment-date" />
+        </div>
+        <div class="mb-3">
+          <label for="appointment-time" class="form-label"
+            >Heure du rendez-vous</label
+          >
+          <input type="time" class="form-control" id="appointment-time" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          Confirmer le Rendez-vous
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 MediPlan. Tous droits réservés.</p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+      const form = document.getElementById("appointment-form");
+      const confirmationCard = document.getElementById("confirmation-card");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const patientName = document
+          .getElementById("patient-name")
+          .value.trim();
+        const patientEmail = document
+          .getElementById("patient-email")
+          .value.trim();
+        const doctor = document.getElementById("doctor-select").value;
+        const date = document.getElementById("appointment-date").value;
+        const time = document.getElementById("appointment-time").value;
+
+        if (!patientName || !patientEmail || !doctor || !date || !time) {
+          confirmationCard.style.display = "block";
+          confirmationCard.style.background = "#f8d7da";
+          confirmationCard.style.color = "#721c24";
+          confirmationCard.innerHTML = "⚠ Veuillez remplir tous les champs.";
+          return;
+        }
+
+        // Affichage de la confirmation
+        confirmationCard.style.display = "block";
+        confirmationCard.style.background = "#d4edda";
+        confirmationCard.style.color = "#155724";
+        confirmationCard.innerHTML = `
+        ✅ Rendez-vous confirmé !<br>
+        <strong>Nom :</strong> ${patientName}<br>
+        <strong>Email :</strong> ${patientEmail}<br>
+        <strong>Médecin :</strong> ${doctor}<br>
+        <strong>Date :</strong> ${date}<br>
+        <strong>Heure :</strong> ${time}
+      `;
+
+        form.reset();
+
+        // Disparaît après 5 secondes
+        setTimeout(() => {
+          confirmationCard.style.display = "none";
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>
